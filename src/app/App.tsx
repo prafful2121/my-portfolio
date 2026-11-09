@@ -63,7 +63,7 @@ export default function App() {
     <div style={{ background: "#F8F8F6" }}>
       {currentPath.endsWith("/start-project") ? (
         <StartProject />
-      ) : currentPath.endsWith("/services-guide") || currentPath.endsWith("/investment") ? (
+      ) : currentPath.endsWith("/services-guide") || currentPath.endsWith("/investment") || currentPath.endsWith("/pricing") || currentPath.endsWith("/pricing/") ? (
         <ServicesGuide />
       ) : (
         <>

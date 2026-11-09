@@ -6,22 +6,19 @@ import paxonLogo3x from "../../assets/paxon-logo-3x.png";
 
 export function ServicesGuide() {
   const slideTitles = [
-    "Cover",
-    "Marketplace Solutions",
-    "Content Production",
-    "Brand & Store Identity",
-    "How Pricing Works",
+    "Overview",
     "Monthly Partnerships",
-    "Our Process",
-    "FAQs & Contact"
+    "What's Included",
+    "How It Works",
+    "FAQs",
+    "Let's Connect",
   ];
 
-  const [activeStep, setActiveStep] = useState(1);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [inquireState, setInquireState] = useState<"idle" | "loading" | "success">("idle");
 
-  const totalSlides = 8;
+  const totalSlides = 6;
 
   const scrollToSlide = (index: number) => {
     const slides = document.querySelectorAll(".services-guide-page .slide");
@@ -39,21 +36,23 @@ export function ServicesGuide() {
     const observerOptions = {
       root: container,
       rootMargin: "0px",
-      threshold: 0.5,
+      threshold: 0.35,
     };
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const index = Array.from(slides).indexOf(entry.target);
-          setCurrentSlide(index);
+          if (index !== -1) {
+            setCurrentSlide(index);
+          }
         }
       });
     }, observerOptions);
 
     slides.forEach((slide) => observer.observe(slide));
 
-    // Keyboard navigation listener
+    // Keyboard navigation listener for desktop
     let isScrolling = false;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (window.innerWidth < 1024 || isScrolling) return;
@@ -71,7 +70,7 @@ export function ServicesGuide() {
         scrollToSlide(targetIndex);
         setTimeout(() => {
           isScrolling = false;
-        }, 800);
+        }, 600);
       }
     };
 
@@ -83,13 +82,16 @@ export function ServicesGuide() {
     };
   }, [currentSlide]);
 
-  const handleInquire = () => {
+  const handleInquire = (planName?: string) => {
     setInquireState("loading");
+    const subject = planName ? `Inquiry: ${planName} Partnership` : "Inquiry: Pricing & Plans Proposal";
+    const body = `Hello Prafful,%0A%0AI would like to discuss creative services for our brand.%0A%0ABrand Name:%0ASelected Option: ${planName || "Custom Proposal"}%0AMonthly Asset Volume or Deliverables:%0ACurrent Platforms (Amazon, Shopify, Myntra, D2C):%0ATimeline:%0A%0AThank you!`;
+
     setTimeout(() => {
       setInquireState("success");
-      window.location.href =
-        "mailto:prafful.mahawar2000@gmail.com?subject=Inquiry: Pricing %26 Plans&body=Hello Prafful,%0A%0AI would like to request a custom quote proposal for our e-commerce brand.%0A%0ABrand Name:%0AServices Needed:%0ABudget Range:";
-    }, 1000);
+      window.location.href = `mailto:prafful.mahawar2000@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      setTimeout(() => setInquireState("idle"), 4000);
+    }, 400);
   };
 
   return (
@@ -110,355 +112,153 @@ export function ServicesGuide() {
         </a>
         <div className="header-right">
           <span className="guide-version">2026/2027 EDITION</span>
-          <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline">
-            Inquire Now
+          <button onClick={() => scrollToSlide(5)} className="btn btn-sm btn-outline">
+            Book a Call
           </button>
         </div>
       </header>
 
       {/* Main Slide Deck Container */}
       <main className="deck-container" id="deck-container-react">
-        {/* Slide 1: Cover */}
-        <section className="slide slide-cover" id="cover">
+        {/* ==================================================================
+            SECTION 01 — HERO
+            ================================================================== */}
+        <section className="slide slide-hero" id="hero">
           <div className="slide-content">
-            <div className="cover-eyebrow">PRICING &amp; PLANS</div>
-            <h1 className="cover-title">
-              <span>AI-POWERED</span>
-              <span className="accent-text">CREATIVE SOLUTIONS</span>
-              <span>FOR E-COMMERCE</span>
+            <div className="hero-eyebrow">
+              <span className="eyebrow-dot" />
+              <span>PAXON STUDIO // PRICING &amp; PLANS</span>
+            </div>
+
+            <h1 className="hero-title">
+              <span>Creative Partnerships.</span>
+              <span className="accent-text">Clear Pricing.</span>
             </h1>
-            <p className="cover-subtitle">
-              Premium creative assets that increase trust, improve conversions, and elevate your online presence. Tailored for scale-ready e-commerce brands.
+
+            <p className="hero-subtitle">
+              Flexible creative partnerships designed to help e-commerce brands create, scale, and maintain high-quality visual content.
             </p>
-            <p className="cover-philosophy">
-              Every project is unique. We provide tailored proposals based on your goals, scope, and timeline. Retainer plans are available for brands seeking ongoing creative support.
-            </p>
-            <div className="cover-actions">
+
+            <div className="hero-actions">
               <button onClick={() => scrollToSlide(1)} className="btn btn-primary btn-explore">
-                Enter Services Catalog
-                <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <span>View Monthly Partnerships</span>
+                <svg className="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                   <path d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
+              <button onClick={() => scrollToSlide(2)} className="btn btn-outline">
+                <span>What's Included</span>
+              </button>
             </div>
-          </div>
 
-          <div className="cover-metadata-grid">
-            <div className="metadata-item">
-              <span className="metadata-label">DESIGN FOR</span>
-              <span className="metadata-value">AMAZON • SHOPIFY • MYNTRA • D2C</span>
-            </div>
-            <div className="metadata-item">
-              <span className="metadata-label">STUDIO CAPABILITY</span>
-              <span className="metadata-value">HIGH CONVERSION &amp; PREMIUM EDITORIALS</span>
-            </div>
-            <div className="metadata-item scroll-hint">
-              <span className="scroll-text">SCROLL OR USE ARROWS</span>
-              <div className="scroll-mouse">
-                <div className="scroll-wheel"></div>
+            <div className="hero-metadata-grid">
+              <div className="metadata-item">
+                <span className="metadata-label">DESIGNED FOR</span>
+                <span className="metadata-value">AMAZON • SHOPIFY • MYNTRA • D2C</span>
+              </div>
+              <div className="metadata-item">
+                <span className="metadata-label">COMMERCIAL MODEL</span>
+                <span className="metadata-value">PREDICTABLE MONTHLY CAPACITY • NO LOCK-IN</span>
+              </div>
+              <div className="metadata-item scroll-hint">
+                <span className="scroll-text">EXPLORE PLANS</span>
+                <div className="scroll-mouse">
+                  <div className="scroll-wheel" />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-
-
-        {/* Slide 2: Marketplaces (Amazon & Myntra) */}
-        <section className="slide slide-services-table" id="marketplaces">
+        {/* ==================================================================
+            SECTION 02 — MONTHLY CREATIVE PARTNERSHIPS
+            ================================================================== */}
+        <section className="slide slide-partnerships" id="partnerships">
           <div className="slide-content">
             <div className="section-header">
-              <span className="slide-num">02 / RETAIL &amp; CHANNELS</span>
-              <h2 className="slide-title">Marketplace Solutions</h2>
-              <p className="section-subtitle">High-converting graphic and apparel catalog assets tailored for specifications.</p>
-            </div>
-
-            <div className="grid grid-2">
-              <div className="col">
-                <div className="col-header">
-                  <h3 className="slide-title-sm">Amazon Marketplace</h3>
-                  <p className="section-subtitle-sm">Premium listing graphics and brand store storefront designs.</p>
-                </div>
-                <div className="service-overview">
-                  <h4 className="overview-title">What's Included</h4>
-                  <ul className="overview-list">
-                    <li>Custom Hero &amp; main listing visual assets</li>
-                    <li>Conversion-focused infographics &amp; product layouts</li>
-                    <li>Custom A+ Content (Enhanced Brand Content) modules</li>
-                    <li>Complete Brand Store design &amp; category page layout</li>
-                    <li>Premium Storefront Banners &amp; brand story graphics</li>
-                  </ul>
-                  <div className="proposal-nudge">
-                    <p className="nudge-text">Every project is unique. After understanding your requirements, we'll prepare a tailored proposal outlining deliverables, timeline, and investment.</p>
-                    <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline nudge-btn">Request Proposal</button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="col border-left-editorial">
-                <div className="col-header">
-                  <h3 className="slide-title-sm">Fashion &amp; Myntra</h3>
-                  <p className="section-subtitle-sm">Apparel listing graphics and visual showcases.</p>
-                </div>
-                <div className="service-overview">
-                  <h4 className="overview-title">What's Included</h4>
-                  <ul className="overview-list">
-                    <li>High-end catalog listing visual sets</li>
-                    <li>AI-assisted product model photoshoot composites</li>
-                    <li>Cinematic product showcase videos (8–10s reels)</li>
-                    <li>Premium apparel lifestyle visual assets</li>
-                  </ul>
-                  <div className="proposal-nudge">
-                    <p className="nudge-text">Every project is unique. After understanding your requirements, we'll prepare a tailored proposal outlining deliverables, timeline, and investment.</p>
-                    <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline nudge-btn">Request Proposal</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Slide 3: Content Production (Photography & Video) */}
-        <section className="slide slide-services-table" id="production">
-          <div className="slide-content">
-            <div className="section-header">
-              <span className="slide-num">03 / CGI &amp; MOTION</span>
-              <h2 className="slide-title">Content Production</h2>
-              <p className="section-subtitle">Hyper-realistic environmental composite photoshoots and cinematic video showcases.</p>
-            </div>
-
-            <div className="grid grid-2">
-              <div className="col">
-                <div className="col-header">
-                  <h3 className="slide-title-sm">Photography &amp; AI Visuals</h3>
-                  <p className="section-subtitle-sm">Environmental composites and studio product renderings.</p>
-                </div>
-                <div className="service-overview">
-                  <h4 className="overview-title">What's Included</h4>
-                  <ul className="overview-list">
-                    <li>Advanced AI commercial product photoshoots</li>
-                    <li>Environmental lifestyle composite rendering</li>
-                    <li>Product Hero visuals &amp; detail closeups</li>
-                    <li>Benefits, comparison, &amp; feature infographics</li>
-                    <li>Professional product retouching &amp; label enhancement</li>
-                  </ul>
-                  <div className="proposal-nudge">
-                    <p className="nudge-text">Every project is unique. After understanding your requirements, we'll prepare a tailored proposal outlining deliverables, timeline, and investment.</p>
-                    <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline nudge-btn">Request Proposal</button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="col border-left-editorial">
-                <div className="col-header">
-                  <h3 className="slide-title-sm">Product Videos</h3>
-                  <p className="section-subtitle-sm">Immersive scroll-stopping motion media for digital platforms.</p>
-                </div>
-                <div className="service-overview">
-                  <h4 className="overview-title">What's Included</h4>
-                  <ul className="overview-list">
-                    <li>Cinema-grade commercial spots (15–30s)</li>
-                    <li>Immersive product feature highlights (8–15s)</li>
-                    <li>High-impact short-form social reels &amp; clips</li>
-                    <li>Scripting, creative direction, &amp; motion graphics</li>
-                  </ul>
-                  <div className="proposal-nudge">
-                    <p className="nudge-text">Every project is unique. After understanding your requirements, we'll prepare a tailored proposal outlining deliverables, timeline, and investment.</p>
-                    <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline nudge-btn">Request Proposal</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Slide 4: Brand & Store Identity (Shopify & Social Media) */}
-        <section className="slide slide-services-table" id="identity">
-          <div className="slide-content">
-            <div className="section-header">
-              <span className="slide-num">04 / STOREFRONT &amp; IDENTITY</span>
-              <h2 className="slide-title">Brand &amp; Store Identity</h2>
-              <p className="section-subtitle">Bespoke storefront banners, landing pages, and visual designs to establish credibility.</p>
-            </div>
-
-            <div className="grid grid-2">
-              <div className="col">
-                <div className="col-header">
-                  <h3 className="slide-title-sm">Website &amp; Shopify</h3>
-                  <p className="section-subtitle-sm">High-performance custom storefront layouts and UI assets.</p>
-                </div>
-                <div className="service-overview">
-                  <h4 className="overview-title">What's Included</h4>
-                  <ul className="overview-list">
-                    <li>Custom homepage interface design &amp; layouts</li>
-                    <li>Custom landing pages optimized for marketing campaigns</li>
-                    <li>Premium storefront banners &amp; promotional banners</li>
-                    <li>Full Shopify theme setup, customization, &amp; store launch</li>
-                  </ul>
-                  <div className="proposal-nudge">
-                    <p className="nudge-text">Every project is unique. After understanding your requirements, we'll prepare a tailored proposal outlining deliverables, timeline, and investment.</p>
-                    <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline nudge-btn">Request Proposal</button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="col border-left-editorial">
-                <div className="col-header">
-                  <h3 className="slide-title-sm">Branding &amp; Social Media</h3>
-                  <p className="section-subtitle-sm">Custom mockups, brand assets, and organic carousels.</p>
-                </div>
-                <div className="service-overview">
-                  <h4 className="overview-title">What's Included</h4>
-                  <ul className="overview-list">
-                    <li>High-conversion social creative and advertising assets</li>
-                    <li>Interactive Instagram carousel design packages</li>
-                    <li>Thought-leadership LinkedIn educational decks</li>
-                    <li>Brand launch creatives &amp; marketing campaign assets</li>
-                    <li>Realistic 3D packaging mockups &amp; label presentation</li>
-                  </ul>
-                  <div className="proposal-nudge">
-                    <p className="nudge-text">Every project is unique. After understanding your requirements, we'll prepare a tailored proposal outlining deliverables, timeline, and investment.</p>
-                    <button onClick={() => scrollToSlide(7)} className="btn btn-sm btn-outline nudge-btn">Request Proposal</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Slide 5: How Pricing Works */}
-        <section className="slide slide-pricing-philosophy" id="pricing-works">
-          <div className="slide-content">
-            <div className="grid grid-2">
-              <div className="col col-left">
-                <span className="slide-num">05 / PHILOSOPHY</span>
-                <h2 className="slide-title">How Pricing Works</h2>
-                <p className="section-subtitle">
-                  We believe every brand deserves a solution tailored to its goals rather than a one-size-fits-all package. Every project is quoted individually to match your unique brand requirements.
-                </p>
-              </div>
-              <div className="col col-right border-left-editorial">
-                <h3 className="subsection-title">Our Pricing Framework</h3>
-                <p className="body-text" style={{ marginBottom: "1.5rem" }}>
-                  Every custom proposal is calculated transparently based on the following scope dimensions:
-                </p>
-                <ul className="philosophy-list">
-                  <li>
-                    <strong>Scope of Work:</strong> The breadth of channels, platforms, and assets to be addressed.
-                  </li>
-                  <li>
-                    <strong>Number of Deliverables:</strong> The precise volume of images, videos, or designs required.
-                  </li>
-                  <li>
-                    <strong>Creative Complexity:</strong> The depth of AI compositions, custom mockups, or CGI.
-                  </li>
-                  <li>
-                    <strong>Timeline:</strong> Speed of turnaround and priority delivery requirements.
-                  </li>
-                  <li>
-                    <strong>Commercial Usage:</strong> Licensing terms for organic usage versus paid ad creatives.
-                  </li>
-                  <li>
-                    <strong>Partnership Term:</strong> Ongoing support requirements and volume-based relationships.
-                  </li>
-                </ul>
-                <div className="philosophy-conclusion">
-                  <p>
-                    <em>We believe every brand deserves a solution tailored to its goals rather than a one-size-fits-all package.</em>
-                  </p>
-                  <button onClick={() => scrollToSlide(7)} className="btn btn-primary" style={{ marginTop: "2rem" }}>
-                    Request a Proposal
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Slide 6: Monthly Partnerships */}
-        <section className="slide slide-pricing" id="partnerships">
-          <div className="slide-content">
-            <div className="section-header">
-              <span className="slide-num">06 / SCALING</span>
-              <h2 className="slide-title">Monthly Partnerships</h2>
-              <p className="section-subtitle">Establish an ongoing workflow and secure recurring priority service slots.</p>
+              <span className="slide-num">02 / PRIMARY FOCUS</span>
+              <h2 className="slide-title">Monthly Creative Partnerships</h2>
+              <p className="section-subtitle">
+                Establish an ongoing creative workflow with dedicated monthly production capacity, priority turnaround, and transparent pricing.
+              </p>
             </div>
 
             <div className="pricing-deck">
               {/* Starter Tier */}
               <div className="pricing-card">
                 <div className="card-header">
+                  <div className="card-badge-placeholder" />
                   <h3 className="tier-name">Starter</h3>
-                  <p className="tier-subtitle">Best for early-stage brands building their online presence.</p>
+                  <p className="tier-subtitle">Suitable for brands beginning to scale their creative production.</p>
                   <div className="price-container">
                     <span className="price-symbol">₹</span>
                     <span className="price-value">25,000</span>
                     <span className="price-period">/ month</span>
                   </div>
                 </div>
-                <div className="card-divider"></div>
+                <div className="card-divider" />
                 <ul className="tier-features">
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span><strong>Up to 20</strong> Creative Assets / month</span>
+                    <span><strong>Up to 20</strong> creative assets per month</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Standard turnaround</span>
+                    <span>Standard turnaround (3–5 business days)</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Priority support</span>
+                    <span>2 revision rounds per deliverable</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>2 revision rounds per request</span>
+                    <span>Direct designer communication</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Monthly planning &amp; review call</span>
+                    <span>Monthly asset planning &amp; prioritization</span>
                   </li>
                 </ul>
-                <p className="card-footer-note">
-                  Creative assets may include product listing images, A+ Content modules, product visuals, website creatives, short-form videos, landing page sections, social media creatives, and other digital creative assets.
-                </p>
-                <button onClick={() => scrollToSlide(7)} className="btn btn-outline card-btn">Inquire Starter</button>
+                <button onClick={() => handleInquire("Starter Plan")} className="btn btn-outline card-btn">
+                  Inquire Starter
+                </button>
               </div>
 
-              {/* Growth Tier (Featured) */}
+              {/* Growth Tier (Featured / Most Popular) */}
               <div className="pricing-card featured">
                 <div className="featured-badge">MOST POPULAR</div>
                 <div className="card-header">
                   <h3 className="tier-name">Growth</h3>
-                  <p className="tier-subtitle">Best for growing brands with regular marketing and product launches.</p>
+                  <p className="tier-subtitle">Suitable for growing brands with consistent creative requirements.</p>
                   <div className="price-container">
                     <span className="price-symbol">₹</span>
                     <span className="price-value">50,000</span>
                     <span className="price-period">/ month</span>
                   </div>
                 </div>
-                <div className="card-divider"></div>
+                <div className="card-divider" />
                 <ul className="tier-features">
                   <li>
                     <svg className="check-icon accent" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span><strong>Up to 50</strong> Creative Assets / month</span>
+                    <span><strong>Up to 50</strong> creative assets per month</span>
                   </li>
                   <li>
                     <svg className="check-icon accent" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Faster turnaround</span>
+                    <span>Faster turnaround (2–3 business days)</span>
                   </li>
                   <li>
                     <svg className="check-icon accent" viewBox="0 0 20 20" fill="currentColor">
@@ -470,273 +270,365 @@ export function ServicesGuide() {
                     <svg className="check-icon accent" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Website &amp; marketplace creative support</span>
+                    <span>Marketplace, D2C &amp; social creative support</span>
                   </li>
                   <li>
                     <svg className="check-icon accent" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Monthly strategy &amp; planning call</span>
+                    <span>Bi-weekly strategy &amp; planning calls</span>
                   </li>
                 </ul>
-                <p className="card-footer-note">
-                  Creative assets may include product listing images, A+ Content modules, product visuals, website creatives, short-form videos, landing page sections, social media creatives, and other digital creative assets.
-                </p>
-                <button onClick={() => scrollToSlide(7)} className="btn btn-primary card-btn">Inquire Growth</button>
+                <button onClick={() => handleInquire("Growth Plan")} className="btn btn-primary card-btn">
+                  Inquire Growth
+                </button>
               </div>
 
               {/* Brand Partner Tier */}
               <div className="pricing-card">
                 <div className="card-header">
+                  <div className="card-badge-placeholder" />
                   <h3 className="tier-name">Brand Partner</h3>
-                  <p className="tier-subtitle">Best for brands seeking a dedicated long-term creative partner.</p>
+                  <p className="tier-subtitle">Suitable for established brands requiring an ongoing creative partner.</p>
                   <div className="price-container">
-                    <span style={{ fontSize: "0.9rem", textTransform: "none", fontWeight: 400, color: "var(--color-text-muted)", marginRight: "6px" }}>Starting at</span>
+                    <span className="price-prefix">Starting at</span>
                     <span className="price-symbol">₹</span>
                     <span className="price-value">90,000</span>
                     <span className="price-period">/ month</span>
                   </div>
                 </div>
-                <div className="card-divider"></div>
+                <div className="card-divider" />
                 <ul className="tier-features">
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Unlimited Creative Assets (Fair Usage)</span>
+                    <span><strong>Flexible, high-volume</strong> creative production</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Dedicated creative partner</span>
+                    <span>Unlimited creative assets (mutually agreed fair-use scope)</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Highest priority queue</span>
+                    <span>Priority creative support &amp; dedicated lead</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Fastest turnaround</span>
+                    <span>Fastest turnaround &amp; highest queue priority</span>
                   </li>
                   <li>
                     <svg className="check-icon" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Monthly strategy &amp; planning sessions</span>
+                    <span>Weekly creative strategy &amp; performance reviews</span>
                   </li>
                 </ul>
-                <p className="card-footer-note">
-                  Creative assets may include product listing images, A+ Content modules, product visuals, website creatives, short-form videos, landing page sections, social media creatives, and other digital creative assets.
+                <button onClick={() => handleInquire("Brand Partner")} className="btn btn-outline card-btn">
+                  Inquire Brand Partner
+                </button>
+              </div>
+            </div>
+
+            <div className="plans-footer-note">
+              <p>
+                Creative assets under monthly plans include product listing images, A+ Content modules, product visuals, website creatives, short-form videos, landing page sections, social media creatives, and digital marketing graphics. No lock-in contracts; cancel or scale anytime with 14 days' notice.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            SECTION 03 — WHAT'S INCLUDED
+            ================================================================== */}
+        <section className="slide slide-whats-included" id="whats-included">
+          <div className="slide-content">
+            <div className="section-header">
+              <span className="slide-num">03 / CAPABILITIES</span>
+              <h2 className="slide-title">What's Included</h2>
+              <p className="section-subtitle">
+                The full range of creative work available through our services—streamlined into five core production disciplines.
+              </p>
+            </div>
+
+            <div className="categories-grid">
+              {/* Category 1 */}
+              <div className="category-card">
+                <div className="category-header">
+                  <span className="category-num">01</span>
+                  <span className="category-tag">PARTNERSHIP &amp; SCOPED</span>
+                </div>
+                <h3 className="category-title">Marketplace Creatives</h3>
+                <ul className="category-list">
+                  <li>Amazon listing images</li>
+                  <li>Infographics</li>
+                  <li>A+ Content</li>
+                  <li>Amazon Brand Store creatives</li>
+                </ul>
+              </div>
+
+              {/* Category 2 */}
+              <div className="category-card">
+                <div className="category-header">
+                  <span className="category-num">02</span>
+                  <span className="category-tag">PARTNERSHIP &amp; SCOPED</span>
+                </div>
+                <h3 className="category-title">Product Photography &amp; AI Visuals</h3>
+                <ul className="category-list">
+                  <li>Product photography</li>
+                  <li>Lifestyle product visuals</li>
+                  <li>Commercial AI-generated imagery</li>
+                </ul>
+              </div>
+
+              {/* Category 3 */}
+              <div className="category-card">
+                <div className="category-header">
+                  <span className="category-num">03</span>
+                  <span className="category-tag">PARTNERSHIP &amp; SCOPED</span>
+                </div>
+                <h3 className="category-title">Video &amp; Motion Production</h3>
+                <ul className="category-list">
+                  <li>Product videos</li>
+                  <li>Promotional videos</li>
+                  <li>Social media reels</li>
+                  <li>Motion graphics</li>
+                </ul>
+              </div>
+
+              {/* Category 4 */}
+              <div className="category-card highlighted-category">
+                <div className="category-header">
+                  <span className="category-num">04</span>
+                  <span className="category-tag project-tag">SEPARATELY SCOPED</span>
+                </div>
+                <h3 className="category-title">Shopify Store Design &amp; Development</h3>
+                <ul className="category-list">
+                  <li>New Shopify store development</li>
+                  <li>Existing store redesign</li>
+                  <li>Theme customization</li>
+                  <li>Responsive storefront design</li>
+                </ul>
+              </div>
+
+              {/* Category 5 */}
+              <div className="category-card">
+                <div className="category-header">
+                  <span className="category-num">05</span>
+                  <span className="category-tag">PARTNERSHIP &amp; SCOPED</span>
+                </div>
+                <h3 className="category-title">Brand Identity &amp; Digital Design</h3>
+                <ul className="category-list">
+                  <li>Branding and visual identity</li>
+                  <li>Social media creatives</li>
+                  <li>Digital advertising creatives</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="scope-clarity-callout">
+              <div className="callout-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+              </div>
+              <div className="callout-text">
+                <p>
+                  <strong>Monthly Partnerships vs. One-Time Projects:</strong> Monthly creative partnerships provide dedicated ongoing capacity for recurring digital visual assets. Standalone initiatives—such as a complete Shopify website build, deep theme development, or full brand identity overhaul—are individually scoped as fixed-milestone projects.
                 </p>
-                <button onClick={() => scrollToSlide(7)} className="btn btn-outline card-btn">Inquire Partner</button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Slide 7: Our Process */}
-        <section className="slide slide-process" id="process">
+        {/* ==================================================================
+            SECTION 04 — HOW IT WORKS
+            ================================================================== */}
+        <section className="slide slide-how-it-works" id="how-it-works">
           <div className="slide-content">
-            <div className="process-layout-centered">
-              <div className="process-header-wrapper" style={{ marginBottom: "2rem" }}>
-                <span className="slide-num">07 / WORKFLOW</span>
-                <h2 className="slide-title">Our Process</h2>
+            <div className="section-header">
+              <span className="slide-num">04 / WORKFLOW</span>
+              <h2 className="slide-title">How It Works</h2>
+              <p className="section-subtitle">
+                Every project is scoped around its deliverables, creative complexity, timeline, and commercial requirements.
+              </p>
+            </div>
+
+            <div className="process-timeline-grid">
+              <div className="process-card">
+                <div className="step-circle">01</div>
+                <h3 className="step-title">Discovery</h3>
+                <p className="step-desc">
+                  Understanding your brand, target audience, competitive landscape, and specific creative objectives.
+                </p>
               </div>
-              <div className="process-steps">
-                {/* Step 1 */}
-                <div
-                  onClick={() => setActiveStep(1)}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 1024) setActiveStep(1);
-                  }}
-                  className={`process-step-item ${activeStep === 1 ? "active" : ""}`}
-                >
-                  <div className="step-header">
-                    <span className="step-num-circle">01</span>
-                    <h3 className="step-name">Discovery</h3>
-                  </div>
-                  <div className="step-content">
-                    <p>Understanding your product, audience, and goals.</p>
-                  </div>
-                </div>
 
-                {/* Step 2 */}
-                <div
-                  onClick={() => setActiveStep(2)}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 1024) setActiveStep(2);
-                  }}
-                  className={`process-step-item ${activeStep === 2 ? "active" : ""}`}
-                >
-                  <div className="step-header">
-                    <span className="step-num-circle">02</span>
-                    <h3 className="step-name">Creative Direction</h3>
-                  </div>
-                  <div className="step-content">
-                    <p>Planning the visual style and messaging.</p>
-                  </div>
-                </div>
+              <div className="process-card">
+                <div className="step-circle">02</div>
+                <h3 className="step-title">Creative Direction</h3>
+                <p className="step-desc">
+                  Establishing visual moodboards, compositional framing, lighting style, and messaging hierarchy.
+                </p>
+              </div>
 
-                {/* Step 3 */}
-                <div
-                  onClick={() => setActiveStep(3)}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 1024) setActiveStep(3);
-                  }}
-                  className={`process-step-item ${activeStep === 3 ? "active" : ""}`}
-                >
-                  <div className="step-header">
-                    <span className="step-num-circle">03</span>
-                    <h3 className="step-name">Production</h3>
-                  </div>
-                  <div className="step-content">
-                    <p>Designing premium, conversion-focused creative assets.</p>
-                  </div>
-                </div>
+              <div className="process-card">
+                <div className="step-circle">03</div>
+                <h3 className="step-title">Production</h3>
+                <p className="step-desc">
+                  Executing high-fidelity 3D/AI renderings, retouching, graphic design, motion editing, and copywriting.
+                </p>
+              </div>
 
-                {/* Step 4 */}
-                <div
-                  onClick={() => setActiveStep(4)}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 1024) setActiveStep(4);
-                  }}
-                  className={`process-step-item ${activeStep === 4 ? "active" : ""}`}
-                >
-                  <div className="step-header">
-                    <span className="step-num-circle">04</span>
-                    <h3 className="step-name">Revisions</h3>
-                  </div>
-                  <div className="step-content">
-                    <p>Refining based on your feedback.</p>
-                  </div>
-                </div>
+              <div className="process-card">
+                <div className="step-circle">04</div>
+                <h3 className="step-title">Review &amp; Revisions</h3>
+                <p className="step-desc">
+                  Structured collaborative review rounds to refine every detail until it aligns with your brand standards.
+                </p>
+              </div>
 
-                {/* Step 5 */}
-                <div
-                  onClick={() => setActiveStep(5)}
-                  onMouseEnter={() => {
-                    if (window.innerWidth >= 1024) setActiveStep(5);
-                  }}
-                  className={`process-step-item ${activeStep === 5 ? "active" : ""}`}
-                >
-                  <div className="step-header">
-                    <span className="step-num-circle">05</span>
-                    <h3 className="step-name">Delivery</h3>
-                  </div>
-                  <div className="step-content">
-                    <p>Final assets delivered in the required formats.</p>
-                  </div>
-                </div>
+              <div className="process-card">
+                <div className="step-circle">05</div>
+                <h3 className="step-title">Final Delivery</h3>
+                <p className="step-desc">
+                  Delivering production-grade assets in all required dimensions, aspect ratios, and export formats.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Slide 8: FAQ & Contact */}
-        <section className="slide slide-contact" id="contact">
+        {/* ==================================================================
+            SECTION 05 — FREQUENTLY ASKED QUESTIONS
+            ================================================================== */}
+        <section className="slide slide-faq" id="faq">
           <div className="slide-content">
-            <div className="grid grid-2">
-              {/* Column Left: FAQs */}
-              <div className="col col-left">
-                <span className="slide-num">08 / FAQ</span>
-                <h2 className="slide-title">Frequently Asked Questions</h2>
+            <div className="section-header">
+              <span className="slide-num">05 / QUESTIONS</span>
+              <h2 className="slide-title">Frequently Asked Questions</h2>
+              <p className="section-subtitle">
+                Clear answers regarding our creative partnerships, project scoping, and collaboration process.
+              </p>
+            </div>
 
-                <div className="faq-container">
-                  {[
-                    {
-                      q: "How many revisions are included?",
-                      a: "Two revision rounds are included for most projects.",
-                    },
-                    {
-                      q: "What is the average turnaround time?",
-                      a: "Typically 3–7 business days, depending on the project scope.",
-                    },
-                    {
-                      q: "Do you provide source files?",
-                      a: "Yes, where applicable, as an optional add-on.",
-                    },
-                    {
-                      q: "Can you handle bulk SKUs?",
-                      a: "Yes. Custom pricing is available for multiple products and long-term partnerships.",
-                    },
-                    {
-                      q: "Do you work with international clients?",
-                      a: "Yes. We work with brands globally.",
-                    },
-                  ].map((faq, index) => (
-                    <div key={index} className={`faq-item ${activeFaq === index ? "active" : ""}`}>
-                      <button onClick={() => setActiveFaq(activeFaq === index ? null : index)} className="faq-question">
-                        <span>{faq.q}</span>
-                        <svg className="faq-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                          <path d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </button>
-                      <div className="faq-answer">
-                        <p>{faq.a}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Column Right: Contact Card */}
-              <div className="col col-right border-left-editorial">
-                <span className="slide-num">LET'S WORK TOGETHER</span>
-                <h2 className="slide-title" style={{ fontSize: "2.75rem", lineHeight: "1.1", marginBottom: "1.5rem" }}>
-                  Let's Build Something Exceptional
-                </h2>
-                <p className="body-text" style={{ fontSize: "1.05rem", color: "var(--color-text-muted)", marginBottom: "2.5rem", lineHeight: "1.6" }}>
-                  Whether you're launching a new product, refreshing your brand, or scaling your e-commerce business, we'd love to explore how we can help.
-                </p>
-
-                <div className="cta-button-group">
-                  <a
-                    href="https://wa.me/919887574517"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary"
-                    style={{ width: "100%", justifyContent: "center", marginBottom: "1rem" }}
-                  >
-                    <span>Book a Discovery Call</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ marginLeft: "0.5rem" }}>
-                      <path d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
+            <div className="faq-accordion-list">
+              {[
+                {
+                  q: "What services does PAXON STUDIO offer?",
+                  a: "We specialize in end-to-end e-commerce visual solutions: Amazon listing graphics and A+ Content, Brand Stores, commercial AI product photography, lifestyle imagery, product videos and motion reels, custom Shopify store design, and digital advertising creatives.",
+                },
+                {
+                  q: "How do the monthly creative partnerships work?",
+                  a: "You select a monthly tier (Starter, Growth, or Brand Partner) based on your required asset volume. We act as your dedicated creative production partner, delivering high-impact assets with fast turnaround, transparent communication, and no long-term lock-in.",
+                },
+                {
+                  q: "Are one-time projects available?",
+                  a: "Yes. If your brand doesn't require recurring monthly production, we scope one-time deliverables—such as a new product launch package, photoshoot series, or catalog redesign—with fixed deliverables, timeline, and pricing.",
+                },
+                {
+                  q: "Do you work with international brands?",
+                  a: "Yes. We collaborate with brands globally across India, North America, the UK, Europe, and the Middle East, managing asynchronous workflows, digital asset deliveries, and international time zones smoothly.",
+                },
+                {
+                  q: "Can you develop or redesign Shopify stores?",
+                  a: "Yes. We design and build high-performance, responsive Shopify storefronts, theme customizations, and landing pages. Full store builds and redesigns are scoped independently as dedicated one-time milestone projects.",
+                },
+              ].map((faq, index) => (
+                <div key={index} className={`faq-row ${activeFaq === index ? "active" : ""}`}>
                   <button
-                    disabled={inquireState !== "idle"}
-                    onClick={handleInquire}
-                    className="btn btn-outline"
-                    style={{ width: "100%", justifyContent: "center" }}
+                    onClick={() => setActiveFaq(activeFaq === index ? null : index)}
+                    className="faq-trigger"
+                    aria-expanded={activeFaq === index}
                   >
-                    <span>
-                      {inquireState === "idle" && "Request a Proposal"}
-                      {inquireState === "loading" && "Opening Inquiries..."}
-                      {inquireState === "success" && "Proposal Request Launched"}
+                    <span className="faq-q-text">{faq.q}</span>
+                    <span className="faq-icon-wrapper">
+                      <svg className="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                        <path d="M19 9l-7 7-7-7" />
+                      </svg>
                     </span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ marginLeft: "0.5rem" }}>
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
                   </button>
-                  {inquireState === "success" && (
-                    <p className="btn-caption-note" style={{ textAlign: "center", color: "var(--color-accent)", fontWeight: 600, fontSize: "0.85rem", marginTop: "1rem" }}>
-                      ✓ Launching mail client with Prafful's Studio...
-                    </p>
-                  )}
-                </div>
-
-                <div className="contact-quick-links" style={{ marginTop: "2rem", borderTop: "1px solid var(--color-divider)", paddingTop: "1.5rem" }}>
-                  <p style={{ fontSize: "0.85rem", color: "var(--color-text-muted)", marginBottom: "0.5rem" }}>Or reach out directly:</p>
-                  <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", fontSize: "0.9rem" }}>
-                    <a href="mailto:prafful.mahawar2000@gmail.com" className="hover-underline" style={{ fontWeight: 600 }}>prafful.mahawar2000@gmail.com</a>
-                    <span style={{ color: "var(--color-divider)" }}>•</span>
-                    <a href="https://wa.me/919887574517" target="_blank" rel="noopener noreferrer" className="hover-underline" style={{ fontWeight: 600 }}>+91 98875 74517</a>
+                  <div className="faq-collapse">
+                    <p className="faq-answer-text">{faq.a}</p>
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            SECTION 06 — FINAL CLOSING CTA
+            ================================================================== */}
+        <section className="slide slide-closing-cta" id="contact">
+          <div className="slide-content">
+            <div className="closing-cta-card">
+              <span className="slide-num">06 / LET'S CONNECT</span>
+              <h2 className="cta-headline">Let's Build Something Exceptional.</h2>
+              <p className="cta-supporting-text">
+                Tell us about your brand, your creative requirements, and where you want to go next.
+              </p>
+
+              <div className="cta-action-buttons">
+                <a
+                  href="https://wa.me/919887574517?text=Hi%20Prafful,%20I'd%20like%20to%20book%20a%20discovery%20call%20for%20PAXON%20STUDIO%20creative%20services."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-cta-primary"
+                >
+                  <span>Book a Discovery Call</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <path d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+                <button
+                  disabled={inquireState !== "idle"}
+                  onClick={() => handleInquire()}
+                  className="btn btn-outline btn-cta-secondary"
+                >
+                  <span>
+                    {inquireState === "idle" && "Request a Custom Proposal"}
+                    {inquireState === "loading" && "Preparing Inquiry..."}
+                    {inquireState === "success" && "Proposal Request Launched"}
+                  </span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </button>
+              </div>
+
+              {inquireState === "success" && (
+                <p className="inquire-success-msg">
+                  ✓ Opening mail client with Prafful's Studio...
+                </p>
+              )}
+
+              <div className="cta-direct-contacts">
+                <div className="direct-item">
+                  <span className="direct-label">DIRECT EMAIL</span>
+                  <a href="mailto:prafful.mahawar2000@gmail.com" className="direct-value hover-underline">
+                    prafful.mahawar2000@gmail.com
+                  </a>
+                </div>
+                <div className="direct-divider" />
+                <div className="direct-item">
+                  <span className="direct-label">WHATSAPP / PHONE</span>
+                  <a href="https://wa.me/919887574517" target="_blank" rel="noopener noreferrer" className="direct-value hover-underline">
+                    +91 98875 74517
+                  </a>
+                </div>
+                <div className="direct-divider" />
+                <div className="direct-item">
+                  <span className="direct-label">LOCATION &amp; TIMEZONE</span>
+                  <span className="direct-value">India (IST) • Serving Global Brands</span>
                 </div>
               </div>
             </div>
@@ -745,7 +637,7 @@ export function ServicesGuide() {
       </main>
 
       {/* Desktop Vertical Side Navigation */}
-      <nav className="deck-side-nav">
+      <nav className="deck-side-nav" aria-label="Slide Deck Navigation">
         <button
           disabled={currentSlide === 0}
           onClick={() => scrollToSlide(currentSlide - 1)}
@@ -791,7 +683,7 @@ export function ServicesGuide() {
       {/* Global Sticky Deck Footer */}
       <footer className="deck-footer">
         <div className="footer-left">
-          <span className="footer-logo">PRAFFUL'S AI-POWERED STUDIO</span>
+          <span className="footer-logo">PAXON STUDIO</span>
           <span className="footer-slash">//</span>
           <span className="footer-doc-title">PRICING &amp; PLANS GUIDE</span>
         </div>
