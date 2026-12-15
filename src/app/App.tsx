@@ -59,11 +59,13 @@ export default function App() {
     };
   }, []);
 
+  const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
+
   return (
     <div style={{ background: "#F8F8F6" }}>
-      {currentPath.endsWith("/start-project") ? (
+      {normalizedPath.endsWith("/start-project") ? (
         <StartProject />
-      ) : currentPath.endsWith("/services-guide") || currentPath.endsWith("/investment") || currentPath.endsWith("/pricing") || currentPath.endsWith("/pricing/") ? (
+      ) : normalizedPath.endsWith("/services-guide") || normalizedPath.endsWith("/investment") || normalizedPath.endsWith("/pricing") ? (
         <ServicesGuide />
       ) : (
         <>

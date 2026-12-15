@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "vite build && cp dist/index.html dist/404.html && mkdir -p dist/services-guide dist/pricing dist/investment dist/start-project && cp dist/index.html dist/services-guide/index.html && cp dist/index.html dist/pricing/index.html && cp dist/index.html dist/investment/index.html && cp dist/index.html dist/start-project/index.html",
     "dev": "vite"
   },
   "dependencies": {
