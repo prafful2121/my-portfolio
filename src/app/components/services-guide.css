@@ -1187,6 +1187,20 @@
     padding: 2rem 1.5rem;
   }
 
+  .services-guide-page .price-container {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .services-guide-page .price-prefix,
+  .services-guide-page .price-period {
+    white-space: nowrap;
+  }
+
+  .services-guide-page .price-value {
+    font-size: 2.5rem;
+  }
+
   .services-guide-page .categories-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -1212,6 +1226,13 @@
   .services-guide-page .cta-action-buttons {
     flex-direction: column;
     gap: 0.85rem;
+  }
+
+  .services-guide-page .btn-cta-primary,
+  .services-guide-page .btn-cta-secondary {
+    padding: 0.95rem 1.25rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .services-guide-page .cta-direct-contacts {
